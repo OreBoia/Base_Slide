@@ -234,6 +234,16 @@ Obiettivo: nel `main` conservare l'`ApplicationContext` restituito da `run`, chi
 #### Difficile
 Obiettivo: simulare il problema dello stato condiviso senza Spring. Scrivere una classe `ContatoreIngressi` con un campo `int totale` e un metodo `registraIngresso()`, e un `main` con due thread che lo chiamano 10.000 volte ciascuno: stampare il totale e spiegare perché è inferiore a 20.000. Correggere con `AtomicInteger`. Infine spiegare perché lo stesso errore si presenterebbe in un `@Service` singleton con quel campo.
 
+### Nel progetto `palestra`
+
+I percorsi delle classi partono da `palestra/src/main/java/it/corso/palestra/`; gli altri da `palestra/`.
+
+| Cosa | Dove | Da guardare |
+| --- | --- | --- |
+| Ciclo di vita | `service/ListinoCorsi.java` | `@PostConstruct`, `@PreDestroy` |
+| Singleton e prototype | `service/BadgeIngresso.java`, `PalestraApplication.java` | confronto con `==` nel `main` |
+| Stato condiviso | `demo/ContatoreIngressi.java`, `demo/ContatoreIngressiSicuro.java`, `demo/ContatoreIngressiDemo.java` | `int` contro `AtomicInteger` |
+
 ---
 
 ## Tema 2 — Stereotipi e architettura a livelli
@@ -490,6 +500,16 @@ Obiettivo: partire da un controller `AbbonamentoController` che contiene una lis
 
 #### Difficile
 Obiettivo: provocare e leggere due errori. Primo: spostare `IscrittoService` in un package `it.corso.altro`, avviare e leggere il messaggio, poi rimetterlo a posto. Secondo: far dipendere `AbbonamentoService` da `IscrittoService` e viceversa, leggere il ciclo nel log, e risolverlo spostando la parte comune in un repository. Spiegare perché la soluzione non è «far partire comunque l'applicazione».
+
+### Nel progetto `palestra`
+
+I percorsi delle classi partono da `palestra/src/main/java/it/corso/palestra/`; gli altri da `palestra/`.
+
+| Cosa | Dove | Da guardare |
+| --- | --- | --- |
+| Controller | `controller/IscrittoController.java`, `controller/AbbonamentoController.java` | solo HTTP |
+| Service | `service/IscrittoService.java`, `service/AbbonamentoService.java` | le regole, per esempio lo sconto over 65 |
+| Repository | `repository/IscrittoRepository.java`, `repository/AbbonamentoRepository.java` | i dati. `IscrittoRepository` è stato poi esteso in MG5 |
 
 ---
 
@@ -757,6 +777,17 @@ Obiettivo: riscrivere `AbbonamentoService` in modo che riceva una `Map<String, S
 #### Difficile
 Obiettivo: realizzare due politiche di rinnovo dell'abbonamento, `RinnovoMensile` e `RinnovoAnnuale`, dietro l'interfaccia `PoliticaRinnovo`, che calcola la nuova data di scadenza a partire da un `Clock` iniettato come bean. Scegliere la politica in due modi: prima con una proprietà (`Map` e nome), poi con `@Profile("mensile")` e `@Profile("annuale")`. Provare la scadenza senza Spring con `Clock.fixed(...)` e spiegare quale dei due modi di scelta è più adatto quando le politiche cambiano da un cliente all'altro e quale quando cambiano da ambiente a ambiente.
 
+### Nel progetto `palestra`
+
+I percorsi delle classi partono da `palestra/src/main/java/it/corso/palestra/`; gli altri da `palestra/`.
+
+| Cosa | Dove | Da guardare |
+| --- | --- | --- |
+| Strategy degli sconti | `service/ScontoAbbonamento.java` e le tre `Sconto*` | scelta da `Map` in `AbbonamentoService` |
+| Strategy del rinnovo | `service/PoliticaRinnovo.java`, `RinnovoMensile`, `RinnovoAnnuale`, `RinnovoService` | scelta da proprietà |
+| Bean dichiarato con `@Bean` | `config/ClockConfig.java` | il `Clock` sostituibile |
+| Prova delle scadenze | `src/test/java/it/corso/palestra/service/RinnovoTest.java` | `Clock.fixed` |
+
 ---
 
 ## Tema 4 — Configurazione: `@ConfigurationProperties`, profili e precedenza
@@ -982,3 +1013,13 @@ Obiettivo: creare `application-dev.properties` e `application-prod.properties` c
 
 #### Difficile
 Obiettivo: aggiungere `@Validated`, `@Positive` su `maxIscritti` e `@NotBlank` su `nome`; impostare `max-iscritti=-1` e leggere il messaggio di errore completo. Poi impostare `max-iscritti` nel file, in una variabile d'ambiente e come argomento, e scrivere quale valore vince in ogni combinazione. Infine spiegare perché la password di un database non deve stare in `application.properties` nel repository e come si passa da variabile d'ambiente.
+
+### Nel progetto `palestra`
+
+I percorsi delle classi partono da `palestra/src/main/java/it/corso/palestra/`; gli altri da `palestra/`.
+
+| Cosa | Dove | Da guardare |
+| --- | --- | --- |
+| Proprietà in un record | `config/PalestraProperties.java` | `@ConfigurationProperties` e validazione |
+| Registrazione | `PalestraApplication.java` | `@ConfigurationPropertiesScan` |
+| Profili | `src/main/resources/application-dev.properties`, `application-prod.properties` | limiti, log, Swagger spento in `prod` |

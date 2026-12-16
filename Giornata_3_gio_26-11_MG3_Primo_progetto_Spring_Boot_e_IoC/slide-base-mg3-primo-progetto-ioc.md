@@ -191,6 +191,16 @@ Obiettivo: nel `pom.xml` individuare il parent, la versione di Java e gli starte
 #### Difficile
 Obiettivo: aggiungere allo stesso progetto lo starter *Actuator* e verificare che `/actuator/health` risponde. Avviare con `--debug` e trovare nel report una auto-configurazione applicata e una scartata, spiegando il motivo di ciascuna. Poi aggiungere `spring-boot-starter-data-jpa` **senza** database e leggere l'errore, infine aggiungere H2 e osservare cosa cambia.
 
+### Nel progetto `palestra`
+
+I percorsi delle classi partono da `palestra/src/main/java/it/corso/palestra/`; gli altri da `palestra/`.
+
+| Cosa | Dove | Da guardare |
+| --- | --- | --- |
+| Versione di Boot, Java e starter | `pom.xml` | parent `4.1.2`, `java.version`, starter e `scope` |
+| Classe principale | `PalestraApplication.java` | `@SpringBootApplication` nel package radice |
+| Actuator | `pom.xml` | starter `actuator`, poi `/actuator/health` |
+
 ---
 
 ## Tema 2 — Struttura del progetto, configurazione e avvio
@@ -373,6 +383,17 @@ Obiettivo: leggere dal file `application.properties` il nome della palestra (`pa
 
 #### Difficile
 Obiettivo: creare lo stesso progetto in due versioni: prima con i package per layer (`controller`, `service`, `repository`), poi con i package per funzionalità (`iscritti`, `abbonamenti`, `corsi`). Scrivere due righe su pregi e difetti di ciascuna. Poi spostare un controller in un package fuori dal radice, osservare l'effetto e spiegarlo.
+
+### Nel progetto `palestra`
+
+I percorsi delle classi partono da `palestra/src/main/java/it/corso/palestra/`; gli altri da `palestra/`.
+
+| Cosa | Dove | Da guardare |
+| --- | --- | --- |
+| Primo endpoint | `controller/OrariController.java` | `GET /api/orari` |
+| Proprietà con `@Value` | `controller/InfoController.java` | valore di riserva per `palestra.apertura` |
+| Configurazione | `src/main/resources/application.properties` | porta e chiavi `palestra.*` |
+| Package per layer | `controller/`, `service/`, `repository/`, `model/`, `dto/` | struttura sotto il package radice |
 
 ---
 
@@ -625,3 +646,15 @@ Obiettivo: scrivere, senza Spring, un piccolo programma (o un metodo `main`) che
 
 #### Difficile
 Obiettivo: provocare di proposito tre errori e leggerne il messaggio: togliere `@Component` all'implementazione, aggiungere una seconda implementazione di `PromemoriaService`, riscrivere `AbbonamentoService` con l'iniezione sul campo. Per ciascuno annotare cosa dice il messaggio (o cosa cambia nella testabilità) e come si risolve. Disegnare infine lo schema delle dipendenze del progetto indicando quali classi dipendono da interfacce.
+
+### Nel progetto `palestra`
+
+I percorsi delle classi partono da `palestra/src/main/java/it/corso/palestra/`; gli altri da `palestra/`.
+
+| Cosa | Dove | Da guardare |
+| --- | --- | --- |
+| Astrazione | `service/PromemoriaService.java` | interfaccia da cui dipendono i service |
+| Implementazione | `service/EmailPromemoriaService.java` | `@Component` |
+| Iniezione nel costruttore | `service/AbbonamentoService.java` | dipendenze `final` |
+| Vederlo girare | `demo/AvvioDemo.java` | `CommandLineRunner` |
+| Prova senza Spring | `src/test/java/it/corso/palestra/service/AbbonamentoServiceTest.java` | finta di `PromemoriaService` |

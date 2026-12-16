@@ -257,6 +257,17 @@ Obiettivo: completare il CRUD con `POST` (201 con `Location`, 409 se il codice e
 #### Difficile
 Obiettivo: provocare e documentare cinque errori senza scrivere codice di gestione: JSON malformato, `Content-Type` sbagliato, metodo non previsto, valore di `livello` inesistente, URL inesistente. Per ognuno annotare lo status, il corpo della risposta e il tipo di eccezione che compare nel log. Spiegare infine perché il `PUT` con un `codice` diverso tra URL e body è stato rifiutato con 400 e non accettato.
 
+### Nel progetto `palestra`
+
+I percorsi delle classi partono da `palestra/src/main/java/it/corso/palestra/`; gli altri da `palestra/`.
+
+| Cosa | Dove | Da guardare |
+| --- | --- | --- |
+| CRUD | `controller/IscrittoController.java` | status, `ResponseEntity`, `Location` |
+| Logica e dati | `service/IscrittoService.java`, `repository/IscrittoRepository.java` | filtro, `ConcurrentHashMap` |
+| Richieste pronte | `richieste/iscritti.http` | CRUD e idempotenza |
+| Risposte scritte | `docs/MG5-note.md` | tabelle di status ed errori |
+
 ---
 
 ## Tema 2 — JSON con Jackson 3
@@ -416,6 +427,17 @@ Obiettivo: creare un record `AbbonamentoJson` con quattro campi: uno con nome di
 
 #### Difficile
 Obiettivo: scrivere un record `Iscritto` con un costruttore compatto che rifiuta `codice` vuoto e `anno` inferiore a 1900, poi provare a leggere tre JSON: uno valido, uno con un campo in più, uno con `codice` vuoto. Per ogni caso annotare cosa fa Jackson e che status risponderebbe l'API. Spiegare perché la regola del record non basta a un front-end che vuole mostrare «il codice è obbligatorio» accanto al campo.
+
+### Nel progetto `palestra`
+
+I percorsi delle classi partono da `palestra/src/main/java/it/corso/palestra/`; gli altri da `palestra/`.
+
+| Cosa | Dove | Da guardare |
+| --- | --- | --- |
+| JSON senza HTTP | `demo/ProvaJson.java` | `ObjectMapper` di Jackson 3 |
+| Annotazioni | `dto/AbbonamentoJson.java` | nome, data, campo escluso, `NON_NULL` |
+| Regole del record | `model/Iscritto.java`, `model/Livello.java` | costruttore compatto |
+| I tre JSON | `src/test/java/it/corso/palestra/dto/JsonTest.java` | valido, campo in più, codice vuoto |
 
 ---
 
@@ -698,6 +720,17 @@ Obiettivo: creare due Response per lo stesso iscritto: `IscrittoSintesi` (codice
 
 #### Difficile
 Obiettivo: realizzare una `IscrizioneCorsoFacade` con il metodo `iscrivi(IscrizioneRequest)` che coordina `CorsoRepository` (posti disponibili), `IscrittoRepository`, una regola configurabile (numero massimo di corsi per iscritto) e un `PromemoriaService`. Il controller deve avere **una sola dipendenza**. Disegnare lo schema delle dipendenze prima e dopo la Facade e spiegare in due righe quando **non** conviene crearla.
+
+### Nel progetto `palestra`
+
+I percorsi delle classi partono da `palestra/src/main/java/it/corso/palestra/`; gli altri da `palestra/`.
+
+| Cosa | Dove | Da guardare |
+| --- | --- | --- |
+| Request e Response | `dto/IscrittoRequest.java`, `IscrittoResponse`, `IscrittoSintesi`, `IscrittoDettaglio` | cosa entra e cosa esce |
+| Mapper | `mapper/IscrittoMapper.java` | dati calcolati: età ed etichetta |
+| Facade | `facade/IscrizioneCorsoFacade.java` | il caso d'uso «iscrivi a un corso» |
+| Controller con una dipendenza | `controller/IscrizioneCorsoController.java` | `POST /api/iscrizioni` |
 
 ---
 
@@ -1033,6 +1066,18 @@ Obiettivo: creare `IscrittoNonTrovatoException` e `IscrittoDuplicatoException`, 
 #### Difficile
 Obiettivo: estendere `ResponseEntityExceptionHandler` e personalizzare la risposta di validazione con la proprietà `campi`. Aggiungere un catch-all che scrive nel log e risponde 500. Preparare una cartella di almeno 10 richieste (una per riga della tabella: validazione, JSON malformato, `Content-Type`, metodo, URL, id inesistente, duplicato, limite di iscrizioni, bug simulato…), con una tabella «status atteso / status ottenuto». Verificare che nessun errore previsto finisca nel catch-all.
 
+### Nel progetto `palestra`
+
+I percorsi delle classi partono da `palestra/src/main/java/it/corso/palestra/`; gli altri da `palestra/`.
+
+| Cosa | Dove | Da guardare |
+| --- | --- | --- |
+| Regole di validazione | `dto/IscrittoRequest.java`, `dto/IscrizioneRequest.java` | messaggi per campo |
+| Eccezioni di dominio | `exception/` | cosa è successo |
+| Gestore unico | `exception/GestoreErrori.java` | `ProblemDetail`, `campi`, catch-all |
+| Bug simulato | `controller/BugController.java` | solo profilo `dev` |
+| Le prove | `richieste/errori.http`, `src/test/java/it/corso/palestra/controller/ApiTest.java` | uno status per riga |
+
 ---
 
 ## Tema 5 — Documentare l'API con OpenAPI e Swagger UI
@@ -1212,6 +1257,18 @@ Obiettivo: aggiungere `@Tag`, `@Operation` e almeno due `@ApiResponse` (successo
 #### Difficile
 Obiettivo: creare il bean `OpenAPI` con titolo e descrizione, e disattivare Swagger UI e `/v3/api-docs` nel profilo `prod`, verificando i due casi (profilo `dev` e `prod`) e annotando cosa risponde ciascun URL. Aggiungere poi un campo a `IscrittoResponse`, rileggere `/v3/api-docs` e trovare la modifica nel JSON. Spiegare in due righe perché disattivare la documentazione in produzione.
 
+### Nel progetto `palestra`
+
+I percorsi delle classi partono da `palestra/src/main/java/it/corso/palestra/`; gli altri da `palestra/`.
+
+| Cosa | Dove | Da guardare |
+| --- | --- | --- |
+| Dipendenza | `pom.xml` | `springdoc.version` 3.1.1, la serie costruita su Boot 4.1 |
+| Descrizioni | `controller/IscrittoController.java` | `@Tag`, `@Operation`, `@ApiResponse` |
+| Esempi | `dto/IscrittoRequest.java` | `@Schema(example = …)` |
+| Titolo | `config/OpenApiConfig.java` | bean `OpenAPI` |
+| Produzione | `src/main/resources/application-prod.properties` | documentazione disattivata |
+
 ---
 
 ## Tema 6 — Thymeleaf a confronto con un front-end separato (20 minuti)
@@ -1381,3 +1438,14 @@ Obiettivo: creare un form per aggiungere un iscritto con `th:object` e `th:field
 
 #### Difficile
 Obiettivo: confrontare per iscritto, in una tabella, la stessa operazione (aggiungere un iscritto con dati non validi) nell'API e nella pagina: richiesta, risposta, status, formato dell'errore, chi disegna l'interfaccia. Indicare in quale dei due casi è più semplice aggiungere un'app mobile e perché, e quale controller non va toccato se cambia la regola sull'età minima.
+
+### Nel progetto `palestra`
+
+I percorsi delle classi partono da `palestra/src/main/java/it/corso/palestra/`; gli altri da `palestra/`.
+
+| Cosa | Dove | Da guardare |
+| --- | --- | --- |
+| Controller di pagina | `controller/IscrittoPaginaController.java` | `@Controller`, stesso service dell'API |
+| DTO del form | `dto/IscrittoForm.java` | getter e setter |
+| Elenco | `src/main/resources/templates/iscritti/elenco.html` | `th:each`, lista vuota |
+| Form | `src/main/resources/templates/iscritti/form.html` | `th:object`, `th:field`, errori |

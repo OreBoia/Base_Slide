@@ -1,0 +1,35 @@
+### MG5 Tema 1: CRUD degli iscritti (avviare l'applicazione, poi eseguire una richiesta alla volta)
+GET http://localhost:8080/api/iscritti
+
+###
+GET http://localhost:8080/api/iscritti?livello=AVANZATO
+
+###
+GET http://localhost:8080/api/iscritti/P001
+
+### 201 + Location, la seconda volta 409
+POST http://localhost:8080/api/iscritti
+Content-Type: application/json
+
+{"codice":"P004","nome":"Marco Gialli","anno":1990,"livello":"INTERMEDIO"}
+
+### 200 anche ripetuta
+PUT http://localhost:8080/api/iscritti/P004
+Content-Type: application/json
+
+{"codice":"P004","nome":"Marco Gialli","anno":1990,"livello":"AVANZATO"}
+
+### 204, la seconda volta 404
+DELETE http://localhost:8080/api/iscritti/P004
+
+### MG5 Tema 3: il campo abbonamentoAttivo non è nella Request e viene ignorato
+POST http://localhost:8080/api/iscritti
+Content-Type: application/json
+
+{"codice":"P005","nome":"Lia Rosa","anno":1990,"livello":"AVANZATO","abbonamentoAttivo":true}
+
+### MG5 Tema 3: iscrizione a un corso (201)
+POST http://localhost:8080/api/iscrizioni
+Content-Type: application/json
+
+{"codiceIscritto":"P001","corso":"spinning"}

@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="it" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <title>Iscritti</title>
+</head>
+<body>
+  <h1>Iscritti</h1>
+  <p><a th:href="@{/iscritti/nuovo}">Nuovo iscritto</a></p>
+
+  <p th:if="${#lists.isEmpty(iscritti)}">Nessun iscritto</p>
+  <table th:unless="${#lists.isEmpty(iscritti)}">
+    <tr><th>Codice</th><th>Nome</th><th>Livello</th></tr>
+    <tr th:each="iscritto : ${iscritti}">
+      <td th:text="${iscritto.codice}">P000</td>
+      <td th:text="${iscritto.nome}">Nome Cognome</td>
+      <td th:text="${iscritto.livelloEtichetta}">Livello</td>
+    </tr>
+  </table>
+</body>
+</html>

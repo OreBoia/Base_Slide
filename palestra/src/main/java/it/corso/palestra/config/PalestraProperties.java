@@ -11,5 +11,6 @@ import jakarta.validation.constraints.Positive;
 @ConfigurationProperties(prefix = "palestra")
 public record PalestraProperties(
 		@NotBlank String nome,
-		@Positive int maxIscritti) {
+		@Positive int maxIscritti,
+		@Positive int maxCorsiPerIscritto) {
 }

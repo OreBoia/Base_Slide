@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="it" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <title>Nuovo iscritto</title>
+</head>
+<body>
+  <h1>Nuovo iscritto</h1>
+  <form th:object="${iscritto}" th:action="@{/iscritti}" method="post">
+    <p>
+      <label for="codice">Codice</label>
+      <input type="text" th:field="*{codice}">
+      <span th:if="${#fields.hasErrors('codice')}" th:errors="*{codice}">Errore</span>
+    </p>
+    <p>
+      <label for="nome">Nome</label>
+      <input type="text" th:field="*{nome}">
+      <span th:if="${#fields.hasErrors('nome')}" th:errors="*{nome}">Errore</span>
+    </p>
+    <p>
+      <label for="anno">Anno di nascita</label>
+      <input type="number" th:field="*{anno}">
+      <span th:if="${#fields.hasErrors('anno')}" th:errors="*{anno}">Errore</span>
+    </p>
+    <p>
+      <label for="livello">Livello</label>
+      <select th:field="*{livello}">
+        <option value="">Scegli…</option>
+        <option th:each="l : ${livelli}" th:value="${l}" th:text="${l.etichetta()}">Livello</option>
+      </select>
+      <span th:if="${#fields.hasErrors('livello')}" th:errors="*{livello}">Errore</span>
+    </p>
+    <button type="submit">Salva</button>
+  </form>
+  <p><a th:href="@{/iscritti}">Torna all'elenco</a></p>
+</body>
+</html>

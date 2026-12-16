@@ -1,0 +1,65 @@
+### MG5 Tema 4: gli errori. Avviare con il profilo dev (serve per la richiesta 11)
+# Eseguire in ordine: la 9 e la 10 hanno bisogno di una richiesta di preparazione
+
+### 1. Validazione -> 400 con "campi"
+POST http://localhost:8080/api/iscritti
+Content-Type: application/json
+
+{"codice":"","nome":"Al","anno":2020}
+
+### 2. JSON malformato -> 400
+POST http://localhost:8080/api/iscritti
+Content-Type: application/json
+
+{"codice":
+
+### 3. Content-Type sbagliato -> 415
+POST http://localhost:8080/api/iscritti
+Content-Type: text/plain
+
+ciao
+
+### 4. Metodo non previsto -> 405
+DELETE http://localhost:8080/api/iscritti
+
+### 5. URL inesistente -> 404
+GET http://localhost:8080/api/iscritto/1
+
+### 6. Livello inesistente -> 400
+GET http://localhost:8080/api/iscritti?livello=ESPERTO
+
+### 7. Codice diverso tra URL e body -> 400
+PUT http://localhost:8080/api/iscritti/P001
+Content-Type: application/json
+
+{"codice":"P002","nome":"Anna Verdi","anno":1995,"livello":"AVANZATO"}
+
+### 8. Iscritto inesistente -> 404
+GET http://localhost:8080/api/iscritti/X999
+
+### 9. Codice duplicato -> 409 (P001 esiste già)
+POST http://localhost:8080/api/iscritti
+Content-Type: application/json
+
+{"codice":"P001","nome":"Anna Verdi","anno":1995,"livello":"AVANZATO"}
+
+### Preparazione per la 10: P003 si iscrive a due corsi (201, 201)
+POST http://localhost:8080/api/iscrizioni
+Content-Type: application/json
+
+{"codiceIscritto":"P003","corso":"yoga"}
+
+###
+POST http://localhost:8080/api/iscrizioni
+Content-Type: application/json
+
+{"codiceIscritto":"P003","corso":"pilates"}
+
+### 10. Limite di corsi -> 409
+POST http://localhost:8080/api/iscrizioni
+Content-Type: application/json
+
+{"codiceIscritto":"P003","corso":"spinning"}
+
+### 11. Bug simulato -> 500
+GET http://localhost:8080/api/dev/bug
