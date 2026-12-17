@@ -1,8 +1,10 @@
 package it.corso.palestra.service;
 
+import org.springframework.context.annotation.Primary;
 import org.springframework.stereotype.Component;
 
-@Component                                    // nome del bean: scontoNessuno
+@Component   
+@Primary                                 // nome del bean: scontoNessuno
 public class ScontoNessuno implements ScontoAbbonamento {
 
 	@Override
